@@ -1,0 +1,69 @@
+@model List<MulyaMandiriTour.Models.Entities.User>
+
+@{
+ViewData["Title"] = "Data User";
+}
+
+<div class="mmt-page-header">
+
+<div>
+    <h2>Data User</h2>
+    <p>Kelola akun pengguna sistem.</p>
+</div>
+
+<a asp-action="Create" class="mmt-btn-primary">
+    Tambah User
+</a>
+
+</div>
+
+<div class="mmt-table-card">
+
+<table class="mmt-table">
+
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Role</th>
+            <th width="180">Aksi</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Username</td>
+
+                <td>@item.Role</td>
+
+                <td>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@item.Id"
+                       class="mmt-btn-warning">
+
+                        Edit
+
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.Id"
+                       class="mmt-btn-danger">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+</div>

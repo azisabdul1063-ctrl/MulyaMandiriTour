@@ -1,0 +1,54 @@
+@{
+ViewData["Title"] = "Report";
+}
+
+<div class="mmt-page-header">
+
+<div>
+    <h2>Laporan Mulya Mandiri Tour</h2>
+    <p>Ringkasan pendapatan dan laporan transaksi wisata.</p>
+</div>
+
+</div>
+
+<div class="mmt-report-summary">
+
+<div class="mmt-report-card">
+
+    <div class="mmt-report-icon">
+        <i class="bi bi-cash-coin"></i>
+    </div>
+
+    <div>
+
+        <h5>Total Pendapatan</h5>
+
+        <h2>
+            Rp @Convert.ToDecimal(ViewBag.TotalRevenue).ToString("N0")
+        </h2>
+
+    </div>
+
+</div>
+
+</div>
+
+<div class="mmt-report-actions">
+
+<a asp-action="TransactionReport"
+   class="mmt-btn-primary">
+
+    <i class="bi bi-bar-chart-fill"></i>
+    Lihat Laporan Transaksi
+
+</a>
+
+<a asp-action="ExportTransactionPdf"
+   class="mmt-btn-danger">
+
+    <i class="bi bi-file-earmark-pdf-fill"></i>
+    Export PDF
+
+</a>
+
+</div>

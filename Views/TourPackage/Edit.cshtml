@@ -1,0 +1,88 @@
+@model MulyaMandiriTour.Models.Entities.TourPackage
+
+@{
+ViewData["Title"] = "Edit Tour Package";
+}
+
+<div class="mmt-page-header">
+
+<div>
+    <h2>Edit Tour Package</h2>
+    <p>Perbarui informasi paket wisata.</p>
+</div>
+
+</div>
+
+<div class="mmt-form-card">
+
+<form method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mmt-form-group">
+
+        <label asp-for="PackageName">
+            Nama Paket
+        </label>
+
+        <input asp-for="PackageName"
+               class="mmt-input" />
+
+    </div>
+
+    <div class="mmt-form-group">
+
+        <label asp-for="Price">
+            Harga Paket
+        </label>
+
+        <input name="Price"
+       id="Price"
+       type="number"
+       step="1"
+       value="@Model.Price.ToString("0")"
+       class="mmt-input" />
+
+    </div>
+
+    <div class="mmt-form-group">
+
+        <label asp-for="Duration">
+            Durasi (Hari)
+        </label>
+
+        <input asp-for="Duration"
+               type="number"
+               class="mmt-input" />
+
+    </div>
+
+    <div class="mmt-form-group">
+
+        <label asp-for="Description">
+            Deskripsi Paket
+        </label>
+
+        <textarea asp-for="Description"
+                  class="mmt-input"
+                  rows="4"></textarea>
+
+    </div>
+
+    <button type="submit"
+            class="mmt-btn-primary">
+
+        Update
+
+    </button>
+
+    <a asp-action="Index"
+       class="mmt-btn-secondary">
+
+        Kembali
+
+    </a>
+
+</form>
+
+</div>

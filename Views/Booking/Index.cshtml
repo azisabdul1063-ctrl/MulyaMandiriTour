@@ -1,0 +1,80 @@
+@model List<MulyaMandiriTour.Models.Entities.Booking>
+
+@{
+ViewData["Title"] = "Data Booking";
+}
+
+<div class="mmt-page-header">
+
+<div>
+    <h2>Data Booking</h2>
+    <p>Daftar transaksi pemesanan paket wisata.</p>
+</div>
+
+<a asp-action="Create"
+   class="mmt-btn-primary">
+
+    Tambah Booking
+
+</a>
+
+</div>
+
+<div class="mmt-table-card">
+
+<table class="mmt-table">
+
+    <thead>
+
+        <tr>
+            <th>Customer</th>
+            <th>Paket Wisata</th>
+            <th>Jumlah Orang</th>
+            <th>Total Harga</th>
+            <th width="150">Aksi</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    @item.Customer.Name
+                </td>
+
+                <td>
+                    @item.TourPackage.PackageName
+                </td>
+
+                <td>
+                    @item.QtyPerson
+                </td>
+
+                <td>
+                    Rp @item.TotalPrice.ToString("N0")
+                </td>
+
+                <td>
+
+                    <a asp-action="Details"
+                       asp-route-id="@item.Id"
+                       class="mmt-btn-warning">
+
+                        Detail
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+</div>

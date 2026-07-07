@@ -1,0 +1,58 @@
+@model MulyaMandiriTour.Models.Entities.Booking
+
+@{
+ViewData["Title"] = "Detail Booking";
+}
+
+<div class="mmt-page-header">
+
+<div>
+    <h2>Detail Booking</h2>
+    <p>Informasi lengkap transaksi pemesanan wisata.</p>
+</div>
+
+</div>
+
+<div class="mmt-detail-card">
+
+<div class="mmt-detail-row">
+    <span>Customer</span>
+    <strong>@Model.Customer.Name</strong>
+</div>
+
+<div class="mmt-detail-row">
+    <span>Paket Wisata</span>
+    <strong>@Model.TourPackage.PackageName</strong>
+</div>
+
+<div class="mmt-detail-row">
+    <span>Jumlah Orang</span>
+    <strong>@Model.QtyPerson Orang</strong>
+</div>
+
+<div class="mmt-detail-row">
+    <span>Total Harga</span>
+    <strong>
+        Rp @Model.TotalPrice.ToString("N0")
+    </strong>
+</div>
+
+<div class="mmt-detail-row">
+    <span>Tanggal Booking</span>
+    <strong>
+        @Model.BookingDate.ToString("dd MMMM yyyy")
+    </strong>
+</div>
+
+<div class="mmt-detail-actions">
+
+    <a asp-action="Index"
+       class="mmt-btn-secondary">
+
+        Kembali
+
+    </a>
+
+</div>
+
+</div>

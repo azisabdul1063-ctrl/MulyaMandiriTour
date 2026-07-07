@@ -1,0 +1,81 @@
+@model List<MulyaMandiriTour.Models.Entities.TourPackage>
+
+@{
+ViewData["Title"] = "Data Tour Package";
+}
+
+<div class="mmt-page-header">
+
+<div>
+    <h2>Data Tour Package</h2>
+    <p>Kelola paket wisata yang tersedia untuk pelanggan.</p>
+</div>
+
+<a asp-action="Create"
+   class="mmt-btn-primary">
+
+    Tambah Paket
+
+</a>
+
+</div>
+
+<div class="mmt-table-card">
+
+<table class="mmt-table">
+
+    <thead>
+
+        <tr>
+            <th>Nama Paket</th>
+            <th>Harga</th>
+            <th>Durasi</th>
+            <th width="180">Aksi</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.PackageName</td>
+
+                <td>
+                    Rp @item.Price.ToString("N0")
+                </td>
+
+                <td>
+                    @item.Duration Hari
+                </td>
+
+                <td>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@item.Id"
+                       class="mmt-btn-warning">
+
+                        Edit
+
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.Id"
+                       class="mmt-btn-danger">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+</div>

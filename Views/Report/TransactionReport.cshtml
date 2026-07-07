@@ -1,0 +1,189 @@
+@model List<MulyaMandiriTour.Models.Entities.Booking>
+
+@{
+    ViewData["Title"] = "Laporan Transaksi";
+
+    decimal totalPendapatan = Model.Sum(x => x.TotalPrice);
+    int totalBooking = Model.Count;
+    int totalCustomer = Model.Select(x => x.CustomerId).Distinct().Count();
+}
+
+<div class="mmt-page-header no-print">
+
+    <div>
+        <h2>Laporan Transaksi Booking</h2>
+        <p>Daftar seluruh transaksi pemesanan wisata.</p>
+    </div>
+
+</div>
+
+<div class="mmt-report-toolbar no-print">
+
+    <button onclick="window.print()"
+            class="mmt-btn-primary">
+
+        <i class="bi bi-printer-fill"></i>
+        Cetak Laporan
+
+    </button>
+
+</div>
+
+<!-- SUMMARY -->
+<div class="report-summary-grid no-print">
+
+    <div class="report-summary-card">
+
+        <i class="bi bi-receipt-cutoff"></i>
+
+        <div>
+            <span>Total Booking</span>
+            <h3>@totalBooking</h3>
+        </div>
+
+    </div>
+
+    <div class="report-summary-card">
+
+        <i class="bi bi-people-fill"></i>
+
+        <div>
+            <span>Total Customer</span>
+            <h3>@totalCustomer</h3>
+        </div>
+
+    </div>
+
+    <div class="report-summary-card">
+
+        <i class="bi bi-cash-stack"></i>
+
+        <div>
+            <span>Total Pendapatan</span>
+            <h3>Rp @totalPendapatan.ToString("N0")</h3>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- AREA CETAK -->
+<div class="print-area">
+
+    <div class="report-header">
+
+        <div class="report-logo">
+            <i class="bi bi-airplane-engines-fill"></i>
+        </div>
+
+        <h1>Mulya Mandiri Tour</h1>
+
+        <p>
+            Travel & Tour Management System
+        </p>
+
+        <div class="report-divider"></div>
+
+        <h2>LAPORAN TRANSAKSI BOOKING</h2>
+
+        <p>
+            Tanggal Cetak :
+            @DateTime.Now.ToString("dd MMMM yyyy")
+        </p>
+
+    </div>
+
+    <table class="mmt-table">
+
+        <thead>
+
+            <tr>
+                <th>No</th>
+                <th>Tanggal</th>
+                <th>Customer</th>
+                <th>Paket Wisata</th>
+                <th>Jumlah</th>
+                <th>Total</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @{
+                int no = 1;
+            }
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@no</td>
+
+                    <td>
+                        @item.BookingDate.ToString("dd/MM/yyyy")
+                    </td>
+
+                    <td>
+                        @item.Customer.Name
+                    </td>
+
+                    <td>
+                        @item.TourPackage.PackageName
+                    </td>
+
+                    <td>
+                        @item.QtyPerson
+                    </td>
+
+                    <td>
+                        Rp @item.TotalPrice.ToString("N0")
+                    </td>
+
+                </tr>
+
+                no++;
+            }
+
+        </tbody>
+
+        <tfoot>
+
+            <tr>
+
+                <th colspan="5" class="report-total-label">
+                    TOTAL PENDAPATAN
+                </th>
+
+                <th class="report-total-value">
+                    Rp @totalPendapatan.ToString("N0")
+                </th>
+
+            </tr>
+
+        </tfoot>
+
+    </table>
+
+<div class="signature-area">
+
+    <div class="signature-box">
+
+        <p>Mengetahui,</p>
+
+        <p>Pimpinan Mulya Mandiri Tour</p>
+
+        <br />
+        <br />
+        <br />
+        <br />
+
+        <strong>
+            (....................................)
+        </strong>
+
+    </div>
+
+</div>
+
+</div>

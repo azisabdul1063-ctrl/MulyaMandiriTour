@@ -1,0 +1,77 @@
+@model MulyaMandiriTour.Models.Entities.User
+
+@{
+ViewData["Title"] = "Tambah User";
+}
+
+<div class="mmt-page-header">
+
+<div>
+    <h2>Tambah User</h2>
+    <p>Tambahkan akun pengguna baru ke sistem.</p>
+</div>
+
+</div>
+
+<div class="mmt-form-card">
+
+<form method="post">
+
+    <div class="mmt-form-group">
+
+        <label asp-for="Username">
+            Username
+        </label>
+
+        <input asp-for="Username" class="mmt-input" />
+
+    </div>
+
+    <div class="mmt-form-group">
+
+        <label asp-for="PasswordHash">
+            Password
+        </label>
+
+        <input asp-for="PasswordHash"
+               type="password"
+               class="mmt-input" />
+
+    </div>
+
+    <div class="mmt-form-group">
+
+        <label asp-for="Role">
+            Role
+        </label>
+
+        <select asp-for="Role" class="mmt-input">
+
+            <option value="">-- Pilih Role --</option>
+
+            <option value="Admin">
+                Admin
+            </option>
+
+            <option value="Staff">
+                Staff
+            </option>
+
+        </select>
+
+    </div>
+
+    <button type="submit" class="mmt-btn-primary">
+        Simpan
+    </button>
+
+    <a asp-action="Index"
+       class="mmt-btn-secondary">
+
+        Kembali
+
+    </a>
+
+</form>
+
+</div>

@@ -1,0 +1,47 @@
+@model MulyaMandiriTour.Models.Entities.TourPackage
+
+@{
+ViewData["Title"] = "Hapus Tour Package";
+}
+
+<div class="mmt-page-header">
+
+<div>
+    <h2>Hapus Tour Package</h2>
+    <p>Konfirmasi penghapusan data paket wisata.</p>
+</div>
+
+</div>
+
+<div class="mmt-delete-card">
+
+<div class="mmt-delete-icon">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+</div>
+
+<h3>Konfirmasi Hapus Data</h3>
+
+<p>
+    Apakah Anda yakin ingin menghapus paket wisata
+    <strong>@Model.PackageName</strong> ?
+</p>
+
+<form method="post">
+
+    <button type="submit"
+            class="mmt-btn-danger">
+
+        Hapus Data
+
+    </button>
+
+    <a asp-action="Index"
+       class="mmt-btn-secondary">
+
+        Batal
+
+    </a>
+
+</form>
+
+</div>

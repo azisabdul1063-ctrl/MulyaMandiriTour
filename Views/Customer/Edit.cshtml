@@ -1,0 +1,84 @@
+@model MulyaMandiriTour.Models.Entities.Customer
+
+@{
+ViewData["Title"] = "Edit Customer";
+}
+
+<div class="mmt-page-header">
+
+<div>
+    <h2>Edit Customer</h2>
+    <p>Perbarui informasi data pelanggan.</p>
+</div>
+
+</div>
+
+<div class="mmt-form-card">
+
+<form method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mmt-form-group">
+
+        <label asp-for="Name">
+            Nama Customer
+        </label>
+
+        <input asp-for="Name"
+               class="mmt-input" />
+
+    </div>
+
+    <div class="mmt-form-group">
+
+        <label asp-for="Phone">
+            Nomor Telepon
+        </label>
+
+        <input asp-for="Phone"
+               class="mmt-input" />
+
+    </div>
+
+    <div class="mmt-form-group">
+
+        <label asp-for="Email">
+            Email
+        </label>
+
+        <input asp-for="Email"
+               type="email"
+               class="mmt-input" />
+
+    </div>
+
+    <div class="mmt-form-group">
+
+        <label asp-for="Address">
+            Alamat
+        </label>
+
+        <textarea asp-for="Address"
+                  class="mmt-input"
+                  rows="4"></textarea>
+
+    </div>
+
+    <button type="submit"
+            class="mmt-btn-primary">
+
+        Update
+
+    </button>
+
+    <a asp-action="Index"
+       class="mmt-btn-secondary">
+
+        Kembali
+
+    </a>
+
+</form>
+
+</div>

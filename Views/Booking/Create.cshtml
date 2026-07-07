@@ -1,0 +1,97 @@
+@model MulyaMandiriTour.Models.ViewModels.BookingViewModel
+
+@{
+ViewData["Title"] = "Tambah Booking";
+}
+
+<div class="mmt-page-header">
+
+<div>
+    <h2>Tambah Booking</h2>
+    <p>Buat transaksi pemesanan paket wisata.</p>
+</div>
+
+</div>
+
+<div class="mmt-form-card">
+
+<form method="post">
+
+    <div class="mmt-form-group">
+
+        <label asp-for="CustomerId">
+            Customer
+        </label>
+
+        <select asp-for="CustomerId"
+                class="mmt-input">
+
+            <option value="">
+                -- Pilih Customer --
+            </option>
+
+            @foreach (var c in Model.Customers)
+            {
+                <option value="@c.Id">
+                    @c.Name
+                </option>
+            }
+
+        </select>
+
+    </div>
+
+    <div class="mmt-form-group">
+
+        <label asp-for="TourPackageId">
+            Tour Package
+        </label>
+
+        <select asp-for="TourPackageId"
+                class="mmt-input">
+
+            <option value="">
+                -- Pilih Paket Wisata --
+            </option>
+
+            @foreach (var p in Model.TourPackages)
+            {
+                <option value="@p.Id">
+                    @p.PackageName - Rp @p.Price.ToString("N0")
+                </option>
+            }
+
+        </select>
+
+    </div>
+
+    <div class="mmt-form-group">
+
+        <label asp-for="QtyPerson">
+            Jumlah Orang
+        </label>
+
+        <input asp-for="QtyPerson"
+               type="number"
+               min="1"
+               class="mmt-input" />
+
+    </div>
+
+    <button type="submit"
+            class="mmt-btn-primary">
+
+        Simpan Booking
+
+    </button>
+
+    <a asp-action="Index"
+       class="mmt-btn-secondary">
+
+        Kembali
+
+    </a>
+
+</form>
+
+</div>
