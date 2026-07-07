@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MulyaMandiriTour")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8068f02133ca0898544a64a26b0c8560f84cdc1c")]
 [assembly: System.Reflection.AssemblyProductAttribute("MulyaMandiriTour")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MulyaMandiriTour")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
